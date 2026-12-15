@@ -1,0 +1,14 @@
+{
+  "name": "progress-worlds",
+  "version": "0.1.0",
+  "description": "Progress bars that grow like small worlds: a circle of ink, a raked garden, a lighthouse beam, a constellation, a path to the summit. One web component, no dependencies.",
+  "type": "module",
+  "main": "src/progress-world.js",
+  "module": "src/progress-world.js",
+  "exports": { ".": "./src/progress-world.js" },
+  "files": ["src", "worlds", "LICENSE", "README.md"],
+  "keywords": ["progress", "progress-bar", "web-component", "custom-element", "svg", "habit", "streak", "onboarding", "accessibility"],
+  "license": "MIT",
+  "author": "79 Elements (https://79elements.com)",
+  "sideEffects": true
+}
