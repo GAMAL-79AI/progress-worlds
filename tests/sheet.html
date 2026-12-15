@@ -1,0 +1,9 @@
+<!doctype html><meta charset="utf-8"><title>Progress Worlds · every world at every stage</title>
+<script type="module" src="../src/progress-world.js"></script>
+<style>body{margin:16px;background:#fff;font:12px system-ui}.r{display:flex;gap:8px;margin-bottom:8px;align-items:center}.r b{width:90px}progress-world{--pw-size:150px}</style>
+<div id="s"></div>
+<script type="module">
+await customElements.whenDefined('progress-world');
+const PW=customElements.get('progress-world'), mood=new URLSearchParams(location.search).get('mood')||'calm';
+for(const w of PW.worlds){const r=document.createElement('div');r.className='r';r.innerHTML=`<b>${w}</b>`+[0,.08,.3,.55,.8,1].map(v=>`<progress-world world="${w}" mood="${mood}" value="${v}"></progress-world>`).join('');s.append(r)}
+</script>
