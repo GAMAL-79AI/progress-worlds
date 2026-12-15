@@ -1,0 +1,20 @@
+<!doctype html><meta charset="utf-8"><title>Progress Worlds demo</title>
+<script type="module" src="../src/progress-world.js"></script>
+<style>
+body{margin:0;width:1600px;height:900px;background:#FDFCF9;font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif;color:#1d1f24;display:grid;place-items:center;overflow:hidden}
+.box{display:grid;justify-items:center;gap:52px}
+h1{font-weight:400;font-size:74px;letter-spacing:-.02em;margin:0}h1 em{color:#B8862B}
+.row{display:flex;gap:30px}.t{display:grid;justify-items:center;gap:16px;font:600 22px system-ui}
+progress-world{--pw-size:268px;box-shadow:0 30px 60px -32px rgba(8,9,11,.5);border-radius:18%}
+.day{font:500 28px system-ui;color:#6b6e76}.day b{color:#1d1f24}
+</style>
+<div class="box"><h1>Progress bars that <em>grow.</em></h1>
+<div class="row" id="r"></div><div class="day" id="d"></div></div>
+<script type="module">
+await customElements.whenDefined('progress-world');
+const W=['enso','garden','lighthouse','constellation','summit'],N={enso:'Ensō',garden:'Sand garden',lighthouse:'Lighthouse',constellation:'Constellation',summit:'Summit'};
+r.innerHTML=W.map(w=>`<div class="t"><progress-world world="${w}" max="30" value="0"></progress-world>${N[w]}</div>`).join('');
+const els=[...document.querySelectorAll('progress-world')];let day=0;
+const show=()=>{els.forEach(e=>e.setAttribute('value',day));d.innerHTML=day>=30?'<b>Day 30 of 30</b> · complete':`<b>Day ${day}</b> of 30`};show();
+window.play=()=>new Promise(res=>{setTimeout(function tick(){day++;show();if(day<30)setTimeout(tick,170);else setTimeout(res,1800)},700)});
+</script>
